@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+    <bean id="myBean" class="com.example.demo.firstSpring.GreetingService"/>
+    <bean id="ENotififactionService" class="com.example.demo.looseCoupling.EmailNotificationService"/>
+    <bean id="SNotififactionService" class="com.example.demo.looseCoupling.SmsNotificationService"/>
+
+    <bean id="UserService" class="com.example.demo.looseCoupling.UserService">
+        <property name="notificationService" ref="ENotififactionService"/>
+<!--        <constructor-arg ref="SNotififactionService"/>-->
+    </bean>
+
+<!-- setter injection-->
+<!--    cons injection-->
+
+</beans>
